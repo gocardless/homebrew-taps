@@ -6,7 +6,7 @@ require_relative "../lib/gc/github_private_release_download_strategy"
 class Anu < Formula
   desc "GoCardless Platform toolkit"
   homepage "https://github.com/gocardless/anu"
-  version "36.0.0"
+  version "36.0.1"
 
   depends_on "argocd"
   depends_on "bash"
@@ -17,8 +17,8 @@ class Anu < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/gocardless/anu/releases/download/v36.0.0/anu_36.0.0_darwin_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "b83159bc121b133702923306d9e158377c082483fd2e4dca019a9fcee9ebb950"
+      url "https://github.com/gocardless/anu/releases/download/v36.0.1/anu_36.0.1_darwin_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+      sha256 "c8317531fe23ed31e5500c543a53afe9447adc476515ae603843cedec70d20f9"
 
       define_method(:install) do
         bin.install "anu"
@@ -29,8 +29,8 @@ class Anu < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/gocardless/anu/releases/download/v36.0.0/anu_36.0.0_darwin_arm64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "5b90e9ca1ca12afe6fa45fdac146d0e18f9bf16b041325b49520ac098a48ca7a"
+      url "https://github.com/gocardless/anu/releases/download/v36.0.1/anu_36.0.1_darwin_arm64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+      sha256 "80628352d6430fae740df3e4d26c1368fdb5f603bfe971b5854c4242659a120f"
 
       define_method(:install) do
         bin.install "anu"
@@ -44,8 +44,19 @@ class Anu < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/gocardless/anu/releases/download/v36.0.0/anu_36.0.0_linux_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "a1dfd09f573b75d1f1af24f8c14f7f9ee989ee1d50da3f5f25f647adec5abf87"
+      url "https://github.com/gocardless/anu/releases/download/v36.0.1/anu_36.0.1_linux_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+      sha256 "eea319a44ef58c85b798ac0a81d7d3e303e2589b92749cc2b54e2af8b78a4640"
+      define_method(:install) do
+        bin.install "anu"
+
+        # Install shell auto-completion
+        (bash_completion/"anu").write(Utils.popen_read("#{bin}/anu completion bash"))
+        (zsh_completion/"_anu").write(Utils.popen_read("#{bin}/anu completion zsh"))
+      end
+    end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/gocardless/anu/releases/download/v36.0.1/anu_36.0.1_linux_arm64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+      sha256 "c4663a5998a3c45cfa9b25a400cb6621bf4acdc69dcd3300c7a84e11d75a8b25"
       define_method(:install) do
         bin.install "anu"
 
