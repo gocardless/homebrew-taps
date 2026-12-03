@@ -43,16 +43,16 @@ class Anu < Formula
   end
 
   on_linux do
-    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/gocardless/anu/releases/download/v36.0.0/anu_36.0.0_linux_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "a1dfd09f573b75d1f1af24f8c14f7f9ee989ee1d50da3f5f25f647adec5abf87"
-      define_method(:install) do
-        bin.install "anu"
+    depends_on arch: :x86_64
 
-        # Install shell auto-completion
-        (bash_completion/"anu").write(Utils.popen_read("#{bin}/anu completion bash"))
-        (zsh_completion/"_anu").write(Utils.popen_read("#{bin}/anu completion zsh"))
-      end
+    url "https://github.com/gocardless/anu/releases/download/v36.0.0/anu_36.0.0_linux_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+    sha256 "a1dfd09f573b75d1f1af24f8c14f7f9ee989ee1d50da3f5f25f647adec5abf87"
+    define_method(:install) do
+      bin.install "anu"
+
+      # Install shell auto-completion
+      (bash_completion/"anu").write(Utils.popen_read("#{bin}/anu completion bash"))
+      (zsh_completion/"_anu").write(Utils.popen_read("#{bin}/anu completion zsh"))
     end
   end
 
