@@ -21,11 +21,11 @@ class SuperBockProxy < Formula
   end
 
   on_linux do
-    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/gocardless/super-bock-proxy-releases/releases/download/v1.5.0/super-bock-proxy_1.5.0_linux_amd64.tar.gz",
-          using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "f36abd974a3c095cbf93896879736a890266e5e4502a10e90314574c918ce5c0"
-    end
+    depends_on arch: :x86_64
+    
+    url "https://github.com/gocardless/super-bock-proxy-releases/releases/download/v1.5.0/super-bock-proxy_1.5.0_linux_amd64.tar.gz",
+        using: Gc::GithubPrivateReleaseDownloadStrategy
+    sha256 "f36abd974a3c095cbf93896879736a890266e5e4502a10e90314574c918ce5c0"
   end
 
   def install
