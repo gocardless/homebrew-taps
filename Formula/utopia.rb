@@ -6,7 +6,7 @@ require_relative "../lib/gc/github_private_release_download_strategy"
 class Utopia < Formula
   desc "GoCardless Platform toolkit"
   homepage "https://github.com/gocardless/utopia"
-  version "40.2.3"
+  version "40.2.4"
 
   depends_on "argocd"
   depends_on "bash"
@@ -16,8 +16,8 @@ class Utopia < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/gocardless/utopia/releases/download/v40.2.3/utopia_40.2.3_darwin_arm64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "6fc26f8bca9355e2592538d48b70442b78e8af69b5d2c032db59825480a1b457"
+      url "https://github.com/gocardless/utopia/releases/download/v40.2.4/utopia_40.2.4_darwin_arm64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+      sha256 "ddef398951680b1be9a2ce80aaddbda1b43fe2db69eeb5c40e61e948ba65e36b"
 
       define_method(:install) do
         bin.install "utopia"
@@ -32,8 +32,8 @@ class Utopia < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/gocardless/utopia/releases/download/v40.2.3/utopia_40.2.3_linux_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "bf43e967af269a19332b46776d219e699029c635fe54fa9a43b34125f59f8a24"
+      url "https://github.com/gocardless/utopia/releases/download/v40.2.4/utopia_40.2.4_linux_amd64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+      sha256 "66f369fa34f1c0e57fa434fe9fcfe98e9d4c08504fb26403867a78dd3bfaa7a1"
       define_method(:install) do
         bin.install "utopia"
 
@@ -44,8 +44,8 @@ class Utopia < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/gocardless/utopia/releases/download/v40.2.3/utopia_40.2.3_linux_arm64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
-      sha256 "3c35cf99950f5e55f26ed468ab9139dd1276c815910e34e6b269672cfa0dc631"
+      url "https://github.com/gocardless/utopia/releases/download/v40.2.4/utopia_40.2.4_linux_arm64.tar.gz", using: Gc::GithubPrivateReleaseDownloadStrategy
+      sha256 "daf50b58e51c8646560b1ea776870a4d4d56616f0557ce806bce01b12c23b02b"
       define_method(:install) do
         bin.install "utopia"
 
